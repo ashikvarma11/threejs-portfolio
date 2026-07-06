@@ -1,0 +1,5 @@
+use grilling
+1. make a lot of NPCs walk through the side-walk.
+2. main character shouldnot be able to cross a fence. 
+3. sign board is not showing 'Rental Advisor' text properly visible. Keep the sign board in the opposite side of the road. 
+4. Do we have a car pack from the same source of 3d models we used? If so fetch it and lets use a car instead of a person. add proper game physics to the card while steering.

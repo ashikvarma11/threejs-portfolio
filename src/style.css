@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#app canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8vh;
+}
+
+/* Neon glow HUD: transparent glassy pill, glowing violet/magenta text and
+   border rather than a solid dark plate, so the scene reads through. */
+:root {
+  --glow-ink: #ffe8fb;
+  --glow-accent: #ff6fd8;
+  --glow-accent-2: #9b7bff;
+}
+
+.sign-prompt {
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(60, 20, 70, 0.28);
+  backdrop-filter: blur(6px);
+  color: var(--glow-ink);
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 140, 230, 0.6);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 6px var(--glow-accent), 0 0 16px var(--glow-accent-2);
+  box-shadow: 0 0 12px rgba(255, 111, 216, 0.55), 0 0 28px rgba(155, 123, 255, 0.35);
+  animation: sign-prompt-in 0.2s ease-out;
+}
+
+@keyframes sign-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hud-toast {
+  position: fixed;
+  top: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: rgba(60, 20, 70, 0.28);
+  backdrop-filter: blur(6px);
+  color: var(--glow-ink);
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 140, 230, 0.6);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 6px var(--glow-accent), 0 0 16px var(--glow-accent-2);
+  box-shadow: 0 0 12px rgba(255, 111, 216, 0.55), 0 0 28px rgba(155, 123, 255, 0.35);
+  animation: sign-prompt-in 0.2s ease-out;
+}
+
+.hud-instructions {
+  position: fixed;
+  top: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: rgba(60, 20, 70, 0.28);
+  backdrop-filter: blur(6px);
+  color: var(--glow-ink);
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 140, 230, 0.6);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 6px var(--glow-accent), 0 0 16px var(--glow-accent-2);
+  box-shadow: 0 0 12px rgba(255, 111, 216, 0.55), 0 0 28px rgba(155, 123, 255, 0.35);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hud-instructions-hidden {
+  opacity: 0;
+  transform: translate(-50%, -8px);
+}
